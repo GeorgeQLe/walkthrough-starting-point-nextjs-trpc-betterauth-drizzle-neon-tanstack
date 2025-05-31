@@ -1,32 +1,12 @@
-import "server-only";
+import 'server-only';
 
-import { cache } from "react";
-import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
+import { cache } from 'react';
 
-import { appRouter } from "./routers/_app";
-import { createTRPCContext } from "./init";
-import { makeQueryClient } from "../client/query-client";
+import { createTRPCOptionsProxy } from '@trpc/tanstack-react-query';
 
-// =============================================================================
-// SERVER-SIDE TRPC - For use in Server Components
-// =============================================================================
-//
-// WHY: This creates a tRPC client that can be used directly in Server
-// Components without making HTTP requests. It calls procedures directly.
-//
-// HOW IT WORKS:
-//   - createTRPCOptionsProxy creates a proxy that looks like the client API
-//   - But instead of HTTP calls, it invokes procedures directly on the server
-//   - This enables data fetching in Server Components with full type safety
-//
-// USAGE IN SERVER COMPONENTS:
-//   import { trpc } from "@/trpc/server";
-//
-//   export default async function Page() {
-//     const data = await trpc.user.getProfile.query();
-//     return <div>{data.name}</div>;
-//   }
-// =============================================================================
+import { appRouter } from './routers/_app';
+import { createTRPCContext } from './init';
+import { makeQueryClient } from '../client/query-client';
 
 export const getQueryClient = cache(makeQueryClient);
 
