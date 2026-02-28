@@ -1,22 +1,18 @@
 "use client";
-import { useSearchParams } from "next/navigation";
-import { FaGithub } from "react-icons/fa";
+import { FaMicrosoft } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 
 import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 
 export const LoginButtons = () => {
-  const searchParams = useSearchParams();
-  const returnTo = searchParams.get("returnTo") || "/home";
-
-  const signinWithGithub = async () => await authClient.signIn.social({
-    callbackURL: decodeURIComponent(returnTo),
-    provider: "github",
+  const signinWithMicrosoft = async () => await authClient.signIn.social({
+    callbackURL: "/home",
+    provider: "microsoft",
   });
 
   const signinWithGoogle = async () => await authClient.signIn.social({
-    callbackURL: decodeURIComponent(returnTo),
+    callbackURL: "/home",
     provider: "google",
   });
 
@@ -24,11 +20,11 @@ export const LoginButtons = () => {
     <div className="flex items-center justify-between">
       <Button
         className="w-[45%]"
-        onClick={signinWithGithub}
+        onClick={signinWithMicrosoft}
         variant="outline"
       >
-        <FaGithub/>
-        Github
+        <FaMicrosoft/>
+        Microsoft
       </Button>
       <Button
         className="w-[45%]"
