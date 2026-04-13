@@ -1,5 +1,4 @@
 "use client";
-import { useEffect, useState } from "react";
 
 import { TRPCReactProvider } from "@/trpc/client";
 
@@ -8,14 +7,6 @@ interface ProviderProps {
 };
 
 export const Provider = ({children}: ProviderProps) => {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  if(!isMounted) return null;
-
   return (
     <TRPCReactProvider>
       {children}
