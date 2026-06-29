@@ -1,5 +1,9 @@
-import { config } from 'dotenv';
+import { config } from "dotenv";
 import { defineConfig } from "drizzle-kit";
+
+// Next.js stores local secrets in .env.local (not .env), so drizzle-kit must
+// load that file explicitly to see DATABASE_URL / DATABASE_URL_UNPOOLED.
+config({ path: ".env.local" });
 
 // =============================================================================
 // DRIZZLE KIT CONFIGURATION - Database migrations and introspection
@@ -19,13 +23,13 @@ import { defineConfig } from "drizzle-kit";
 //   - migrate: Better for production, creates versioned migration files
 // =============================================================================
 
-config({path: './env.local'});
-
 export default defineConfig({
   out: "./drizzle",
   schema: "./src/db/schema.ts",
   dialect: "postgresql",
   dbCredentials: {
-    url: process.env.DATABASE_URL!,
+    // Migrations use the DIRECT (unpooled) connection. The app runtime uses the
+    // pooled DATABASE_URL; drizzle-kit needs the unpooled string instead.
+    url: process.env.DATABASE_URL_UNPOOLED!,
   },
 });
