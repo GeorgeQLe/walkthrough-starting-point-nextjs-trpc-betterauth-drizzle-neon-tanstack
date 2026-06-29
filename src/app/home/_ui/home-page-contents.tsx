@@ -11,7 +11,10 @@ import { SignoutButton } from "@/components/auth/signout-button";
 //
 // EXTEND THIS:
 //   - Add user profile display
-//   - Show tRPC data with useTRPC hook
+//   - Read tRPC data with the useTRPC hook + useSuspenseQuery, e.g.:
+//       const trpc = useTRPC();
+//       const { data } = useSuspenseQuery(trpc.user.getProfile.queryOptions());
+//     (prefetch the same queryOptions in the server component so it hydrates)
 //   - Add navigation to other protected routes
 // =============================================================================
 

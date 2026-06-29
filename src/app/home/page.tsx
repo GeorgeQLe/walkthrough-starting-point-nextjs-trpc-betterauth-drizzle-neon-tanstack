@@ -38,6 +38,9 @@ const HomePage = async () => {
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <ErrorBoundary fallback={<div>There was an error</div>}>
+        {/* Convention: once this page prefetches data and the contents read it
+            via useSuspenseQuery, swap this <div>Loading...</div> for a real
+            <Skeleton /> that mirrors the loaded layout. */}
         <Suspense fallback={<div>Loading...</div>}>
           <HomePageContents />
         </Suspense>
