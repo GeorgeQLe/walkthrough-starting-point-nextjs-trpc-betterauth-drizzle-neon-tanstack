@@ -19,12 +19,20 @@ import { makeQueryClient } from "../client/query-client";
 //   - But instead of HTTP calls, it invokes procedures directly on the server
 //   - This enables data fetching in Server Components with full type safety
 //
-// USAGE IN SERVER COMPONENTS:
-//   import { trpc } from "@/trpc/server";
+// USAGE IN SERVER COMPONENTS (prefetch + hydrate, then read with useSuspenseQuery):
+//   import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+//   import { getQueryClient, trpc } from "@/trpc/server";
 //
 //   export default async function Page() {
-//     const data = await trpc.user.getProfile.query();
-//     return <div>{data.name}</div>;
+//     const queryClient = getQueryClient();
+//     void queryClient.prefetchQuery(trpc.user.getProfile.queryOptions());
+//     return (
+//       <HydrationBoundary state={dehydrate(queryClient)}>
+//         <Suspense fallback={<ProfileSkeleton />}>
+//           <Profile />
+//         </Suspense>
+//       </HydrationBoundary>
+//     );
 //   }
 // =============================================================================
 

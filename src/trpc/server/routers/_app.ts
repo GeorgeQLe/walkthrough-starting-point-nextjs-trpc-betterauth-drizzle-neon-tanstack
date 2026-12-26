@@ -16,9 +16,10 @@ import { createTRPCRouter } from "../init";
 //     post: postRouter,
 //   });
 //
-// THEN ON CLIENT:
-//   trpc.user.getProfile.useQuery()
-//   trpc.post.create.useMutation()
+// THEN ON CLIENT (modern @trpc/tanstack-react-query API):
+//   const trpc = useTRPC();
+//   useSuspenseQuery(trpc.user.getProfile.queryOptions())
+//   useMutation(trpc.post.create.mutationOptions())
 // =============================================================================
 
 export const appRouter = createTRPCRouter({
